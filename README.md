@@ -1,8 +1,10 @@
 # expo-gaode-map-skill
 
-这是一个用于接入 `expo-gaode-map` 的 Codex Skill，面向 Expo / React Native 项目里的高德地图集成场景。
+这是一个面向 AI coding agent 的 `expo-gaode-map` 接入规则包，适用于 Expo / React Native 项目里的高德地图集成场景。
 
 它的目标不是只告诉 AI “应该怎么做”，而是让 AI 在项目里自动完成更具体的接入动作：安装依赖、修改 Expo 配置、补基础地图页面、执行或提示 `prebuild`、并规避常见错误。
+
+仓库同时提供 Codex Skill 格式、通用 `AGENTS.md`、参考文档和诊断脚本。Codex 可以直接作为 skill 安装，其他支持读取 `AGENTS.md` 或项目规则文件的 AI 工具也可以使用其中的规则。
 
 ## 能协助什么
 
@@ -15,9 +17,11 @@
 - 避免在基础地图代码里错误调用 `initSDK({ androidKey, iosKey })`。
 - 使用内置诊断脚本排查常见接入问题。
 
-## 从 GitHub 安装
+## 使用方式
 
-仓库发布后，可以通过下面的方式安装：
+### Codex 安装
+
+Codex 用户可以通过下面的方式安装：
 
 ```bash
 npx skills add TomWq/expo-gaode-map-skill
@@ -25,7 +29,19 @@ npx skills add TomWq/expo-gaode-map-skill
 
 安装后需要重启 Codex，让新 skill 生效。
 
-## 本地安装
+### 通用 Agent 使用
+
+对于 Claude Code、Cursor、Windsurf、Cline、Roo Code 等工具，可以让 agent 读取仓库里的 `AGENTS.md`，或把 `AGENTS.md` / `references/` 中的规则复制到对应工具的 rules 文件中。
+
+不同工具的规则文件名称可能不同，例如：
+
+- `AGENTS.md`
+- `.cursorrules`
+- `.windsurfrules`
+- `.clinerules`
+- `.roo/rules/`
+
+### 本地 Codex 安装
 
 本地测试时，可以直接安装打包后的 `.skill` 文件：
 
@@ -52,7 +68,7 @@ unzip expo-gaode-map.skill -d ~/.codex/skills
 
 ## 关键规则
 
-这个 skill 会尽量约束 AI 避免常见误操作：
+这套规则会尽量约束 AI 避免常见误操作：
 
 - 如果项目已有 `app.json`，优先直接修改 `app.json`。
 - 不要为了添加 Config Plugin 而新建 `app.config.js`。
@@ -87,6 +103,7 @@ unzip -oq expo-gaode-map.skill -d ~/.codex/skills
 
 ```text
 .
+├── AGENTS.md
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
